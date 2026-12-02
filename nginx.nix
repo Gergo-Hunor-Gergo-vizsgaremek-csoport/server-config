@@ -1,6 +1,8 @@
 { config, lib, pkgs, ... }:
 let
   frontend = "/srv/www/frontend";
+  backend = "http://[::1]:5000";
+  domain = "example.com";
 in
 {
   services.nginx = {
@@ -11,15 +13,7 @@ in
     recommendedProxySettings = true;   # sets Host, X-Real-IP, X-Forwarded-For/Proto
     recommendedTlsSettings   = true;
 
-    # Needed for SignalR/WebSocket upgrades
-    appendHttpConfig = ''
-      map $http_upgrade $connection_upgrade {
-        default upgrade;
-        ""      close;
-      }
-    '';
-
-    virtualHosts."example.com" = {
+    virtualHosts.${domain} = {
       enableACME = true;
       forceSSL   = true;
       root       = frontend;
@@ -47,19 +41,13 @@ in
 
         # ASP.NET backend
         "/api/" = {
-          proxyPass = "http://127.0.0.1:5000";
+          proxyPass = backend;
           proxyWebsockets = true;      # handles Upgrade/Connection headers
           extraConfig = ''
             client_max_body_size 50M;
             proxy_read_timeout 60s;
           '';
         };
-
-        # Optional: SignalR hub
-        # "/hubs/" = {
-        #   proxyPass = "http://127.0.0.1:5000";
-        #   proxyWebsockets = true;
-        # };
       };
     };
   };
