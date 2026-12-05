@@ -8,14 +8,17 @@
   environment.etc."seaweedfs/s3.json".text = builtins.toJSON {
     identities = [{
       name = "backend";
-      credentials = [{ accessKey = "devkey"; secretKey = "devsecret"; }];
+      credentials = [{ accessKey = "backend"; secretKey = "backendkey"; }];
       actions = [ "Read" "Write" "List" "Tagging" ];
     }];
   };
 
+  users.groups.seaweed-s3.gid = 990;#membership required for s3 acces
+
   systemd.tmpfiles.rules = [
     "d /var/lib/seaweedfs 0750 root root -"
     "d /var/lib/seaweedfs-admin 0750 root root -"
+    "d /run/seaweedfs 2750 root seaweed-s3 -"
   ];
 
   virtualisation.oci-containers.containers.seaweedfs = {
@@ -28,32 +31,14 @@
       "-filer"
       "-s3"
       "-s3.config=/etc/seaweedfs/s3.json"
+      "-s3.localSocket=/run/seaweedfs/s3.sock"
     ];
     volumes = [
       "/var/lib/seaweedfs:/data"
       "/etc/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro"
+      "/run/seaweedfs:/run/seaweedfs"
     ];
-    ports = [
-      "127.0.0.1:8333:8333"   # S3 API
-      "127.0.0.1:8888:8888"   # filer UI
-      "127.0.0.1:9333:9333"   # master UI
-      "127.0.0.1:23646:23646"   # admin UI (published here, served by the admin container)
-    ];
-  };
-
-  virtualisation.oci-containers.containers.seaweedfs-admin = {
-    image = "chrislusf/seaweedfs:latest";   # keep the same tag as above
-    dependsOn = [ "seaweedfs" ];
-    cmd = [
-      "admin"
-      "-master=172.17.0.2:9333"
-      "-port=23646"
-      "-ip=0.0.0.0"
-      "-adminPassword=devadmin"
-      "-dataDir=/data"
-    ];
-    volumes = [ "/var/lib/seaweedfs-admin:/data" ];
-    extraOptions = [ "--network=container:seaweedfs" ];
+    extraOptions = [ "--network=none" ];
   };
 
 }

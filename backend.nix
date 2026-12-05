@@ -23,6 +23,7 @@ in {
       WorkingDirectory = "/srv/backend";
       User = "backend";
       Group = "backend";
+      SupplementaryGroups = [ "seaweed-s3" ];
       Restart = "always";
       RestartSec = 5;
       EnvironmentFile = "/etc/backend.env";   # secrets, root-owned, mode 600
