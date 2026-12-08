@@ -9,7 +9,4 @@
     networking.networkmanager = {
       enable = true;
     };
-
-    #users
-
 }

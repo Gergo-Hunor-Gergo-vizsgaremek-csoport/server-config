@@ -7,6 +7,9 @@
       ./backend.nix
       ./postgres.nix
       ./seaweedfs.nix
+      ./ssh.nix
+      ./fail2ban.nix
+      ./firewall.nix
     ];
 
     nix.settings.experimental-features = [
