@@ -30,6 +30,10 @@
 	    "wheel"
 	    "ssh-users"
 	];
+
+	openssh.authorizedKeys.keys = [
+	    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEslnis87lfrGGy0Ua9HfeObXp3Qszmv29kpJDxtaOjM simon.gergely@csany-zeg.hu
+	];
     };
 
     users.users.deploy = {
@@ -39,5 +43,7 @@
 	    "ssh-users"
 	];
     };
+
+    security.sudo.wheelNeedsPassword = false;
 
 }
