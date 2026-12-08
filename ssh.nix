@@ -4,6 +4,8 @@
 {
     services.openssh = {
       enable = true;
+      ports = [ 3232 ];
+      openFirewall = true
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
