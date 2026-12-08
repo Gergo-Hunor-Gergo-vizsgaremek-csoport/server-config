@@ -2,7 +2,7 @@
 let
   frontend = "/srv/www/frontend";
   backend = "http://[::1]:5000";
-  domain = "example.com";
+  domain = "_";
 in
 {
   services.nginx = {
@@ -14,8 +14,8 @@ in
     recommendedTlsSettings   = true;
 
     virtualHosts.${domain} = {
-      enableACME = true;
-      forceSSL   = true;
+      #enableACME = true;
+      #forceSSL   = true;
       root       = frontend;
 
       locations = {
@@ -52,10 +52,10 @@ in
     };
   };
 
-  security.acme = {
-    acceptTerms = true;
-    defaults.email = "you@example.com";
-  };
+  #security.acme = {
+  #  acceptTerms = true;
+  #  defaults.email = "you@example.com";
+  #};
 
   networking.firewall.allowedTCPPorts = [ 80 443 ];
 }
