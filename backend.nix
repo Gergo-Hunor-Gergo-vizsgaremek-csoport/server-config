@@ -17,6 +17,12 @@ in {
       ASPNETCORE_URLS = url;
       ASPNETCORE_ENVIRONMENT = "Production";
       DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+      VizsgaremekConnectionString = "Host=/run/postgresql;Database=Vizsgaremek";
+      S3__ServiceUrl = "http://localhost:8333";
+      S3__AccessKey = "backend";
+      S3__SecretKey = "backendkey";
+      S3__Bucket =  "vizsgaremek";
+      S3__SocketPath =  "/run/seaweedfs/s3.sock";
     };
     serviceConfig = {
       ExecStart = "${dotnet}/bin/dotnet /srv/backend/Backend.dll";
