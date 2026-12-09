@@ -5,6 +5,12 @@ let
   domain = "_";
 in
 {
+
+  systemd.tmpfiles.rules = [
+    # type path           mode user  group age
+    "d ${frontend}     0755 deploy users -"
+  ];
+
   services.nginx = {
     enable = true;
 
