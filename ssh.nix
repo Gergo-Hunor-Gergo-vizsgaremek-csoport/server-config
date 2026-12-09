@@ -34,7 +34,8 @@
 	];
 
 	openssh.authorizedKeys.keys = [
-	    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEslnis87lfrGGy0Ua9HfeObXp3Qszmv29kpJDxtaOjM simon.gergely@csany-zeg.hu
+	    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEslnis87lfrGGy0Ua9HfeObXp3Qszmv29kpJDxtaOjM simon.gergely@csany-zeg.hu"
+	    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP89okqXBClnsKCPXsW8FhE0ai5Gl2GyeQaXODdqHJCn simon.gergely2006@gmail.com"
 	];
     };
 
@@ -43,6 +44,9 @@
 
 	extraGroups = [
 	    "ssh-users"
+	];
+
+	openssh.authorizedKeys.keys = [
 	];
     };
 
