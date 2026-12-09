@@ -17,9 +17,11 @@
         overalljails = true;  # count offenses across all jails
       };
 
-      sshd.settings = {
-        mode = "aggressive";   # also catches pre-auth failures
-        maxretry = 6;
+      jails = {
+	sshd.settings = {
+	  mode = "aggressive";   # also catches pre-auth failures
+	  maxretry = 6;
+	};
       };
     };
 }
