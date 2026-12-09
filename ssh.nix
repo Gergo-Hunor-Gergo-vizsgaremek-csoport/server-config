@@ -50,6 +50,8 @@
 	];
     };
 
+    users.users.root.hashedPassword = "!"; # prevent root login
+
     security.sudo.wheelNeedsPassword = false;
     security.sudo.extraRules = [{
       users = [ "deploy" ];
