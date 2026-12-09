@@ -17,6 +17,7 @@
         	disko.nixosModules.disko
         	./disk-config.nix
 		./configuration.nix
+		./hardware-configuration.nix
 	    ]
 	}
     };
