@@ -1,0 +1,1 @@
+install cmd: `sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko/latest#disko-install -- --flake github:Gergo-Hunor-Gergo-vizsgaremek-csoport/server-config#vizsgaremek --disk main /dev/sda`
