@@ -10,7 +10,7 @@
 
     };
 
-    outputs = { nixpkgs, ... }: {
+    outputs = { nixpkgs, disko, ... }: {
 	nixosConfigurations.vizsgaremek = nixpkgs.lib.nixosSystem {
 	    system = "x86_64-linux";
 	    modules = [
@@ -18,7 +18,7 @@
         	./disk-config.nix
 		./configuration.nix
 		./hardware-configuration.nix
-	    ]
-	}
+	    ];
+	};
     };
 }
