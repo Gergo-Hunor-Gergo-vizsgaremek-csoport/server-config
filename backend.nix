@@ -17,7 +17,7 @@ in {
       ASPNETCORE_URLS = url;
       ASPNETCORE_ENVIRONMENT = "Production";
       DOTNET_CLI_TELEMETRY_OPTOUT = "1";
-      VizsgaremekConnectionString = "Host=/run/postgresql;Database=Vizsgaremek";
+      VizsgaremekConnectionString = "Host=/run/postgresql;Database=backend";
       S3__ServiceUrl = "http://localhost:8333";
       S3__AccessKey = "backend";
       S3__SecretKey = "backendkey";
@@ -33,7 +33,7 @@ in {
       Restart = "always";
       RestartSec = 5;
       EnvironmentFile = "/etc/backend.env";   # secrets, root-owned, mode 600
-      StateDirectory = "backend";             # /var/lib/myapp for writable data
+      StateDirectory = "backend";             # /var/lib/backend for writable data
       # hardening
       NoNewPrivileges = true;
       ProtectSystem = "strict";

@@ -5,7 +5,7 @@
     services.openssh = {
       enable = true;
       ports = [ 3232 ];
-      openFirewall = true
+      openFirewall = true;
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
@@ -51,5 +51,12 @@
     };
 
     security.sudo.wheelNeedsPassword = false;
+    security.sudo.extraRules = [{
+      users = [ "deploy" ];
+      commands = [{
+        command = "/run/current-system/sw/bin/systemctl restart backend.service";
+        options = [ "NOPASSWD" ];
+      }];
+    }];
 
 }
