@@ -32,7 +32,7 @@ in {
       SupplementaryGroups = [ "seaweed-s3" ];
       Restart = "always";
       RestartSec = 5;
-      EnvironmentFile = "/etc/backend.env";   # secrets, root-owned, mode 600
+      EnvironmentFile = "-/etc/backend.env";   # secrets, root-owned, mode 600
       StateDirectory = "backend";             # /var/lib/backend for writable data
       # hardening
       NoNewPrivileges = true;
