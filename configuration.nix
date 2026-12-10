@@ -17,6 +17,8 @@
       "flakes"
     ];
 
+    nix.settings.trusted-users = [ "root" "@wheel" ];
+
     system.stateVersion = "27.05";
 
 

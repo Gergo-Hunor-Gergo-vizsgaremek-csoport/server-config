@@ -25,6 +25,8 @@
 
     #users
 
+    users.groups.ssh-users = {};
+
     users.users.admin = {
 	isNormalUser = true;
 
