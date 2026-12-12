@@ -49,7 +49,7 @@
 	];
 
 	openssh.authorizedKeys.keys = [
-	   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIENH1rE/jTUi8TWCetfj4e5mHZTKQFowxr2QfYtwPlgL github-deploy
+	   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIENH1rE/jTUi8TWCetfj4e5mHZTKQFowxr2QfYtwPlgL github-deploy"
 	];
     };
 
