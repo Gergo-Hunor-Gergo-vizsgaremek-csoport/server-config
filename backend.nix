@@ -2,6 +2,7 @@
 let
   dotnet = pkgs.dotnet-aspnetcore_10;
   url = "http://[::1]:5000";
+  path = "/srv/backend/VizsgaremekBackend.dll"
 in {
   users.users.backend = { isSystemUser = true; group = "backend"; };
   users.groups.backend = {};
@@ -25,7 +26,7 @@ in {
       S3__SocketPath =  "/run/seaweedfs/s3.sock";
     };
     serviceConfig = {
-      ExecStart = "${dotnet}/bin/dotnet /srv/backend/Backend.dll";
+      ExecStart = "${dotnet}/bin/dotnet ${path}";
       WorkingDirectory = "/srv/backend";
       User = "backend";
       Group = "backend";
