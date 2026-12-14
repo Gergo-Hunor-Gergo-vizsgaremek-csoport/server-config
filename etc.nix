@@ -8,6 +8,7 @@
     networking.useDHCP = false;
     networking.networkmanager = {
       enable = true;
+      settings.main.no-auto-default = "*";
       ensureProfiles.profiles.wan = {
         connection = {
           id = "wan";
