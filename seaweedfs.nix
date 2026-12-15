@@ -18,7 +18,7 @@
   systemd.tmpfiles.rules = [
     "d /var/lib/seaweedfs 0750 root root -"
     "d /var/lib/seaweedfs-admin 0750 root root -"
-    "d /run/seaweedfs 2750 root seaweed-s3 -"
+    "d /run/seaweedfs 2770 1000 seaweed-s3 -"
   ];
 
   virtualisation.oci-containers.containers.seaweedfs = {
@@ -38,7 +38,7 @@
       "/etc/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro"
       "/run/seaweedfs:/run/seaweedfs"
     ];
-    extraOptions = [ "--network=none" ];
+    extraOptions = [ "--network=none" "--group-add=990" ];
   };
 
 }
