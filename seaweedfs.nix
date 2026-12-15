@@ -9,7 +9,7 @@
     identities = [{
       name = "backend";
       credentials = [{ accessKey = "backend"; secretKey = "backendkey"; }];
-      actions = [ "Read" "Write" "List" "Tagging" ];
+      actions = [ "Admin" "Read" "Write" "List" "Tagging" ];
     }];
   };
 
@@ -40,5 +40,18 @@
     ];
     extraOptions = [ "--network=none" "--group-add=990" ];
   };
+
+  systemd.services.docker-seaweedfs.serviceConfig.ExecStartPost =
+  pkgs.writeShellScript "seaweed-sock-perms" ''
+    for i in $(seq 1 60); do
+      if [ -S /run/seaweedfs/s3.sock ]; then
+        chmod 660 /run/seaweedfs/s3.sock
+        exit 0
+      fi
+      sleep 1
+    done
+    echo "s3.sock did not appear" >&2
+    exit 1
+  '';
 
 }
