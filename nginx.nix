@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 let
   frontend = "/srv/www/frontend";
-  backend = "http://[::1]:5000";
+  backend = "http://[::1]:5000/";
   domain = "vizsgaremek.gergo111.hu";
 in
 {
